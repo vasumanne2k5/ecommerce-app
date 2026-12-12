@@ -5,21 +5,26 @@ from sqlalchemy.orm import Session
 import models
 import schemas
 from database import get_db
+from dependencies import get_current_admin   # NEW: bring in the admin guard
 
 router = APIRouter(prefix="/products", tags=["Products"])
 
 
-# C = Create: add a toy
+# 🔒 C = Create: admin only
 @router.post("", response_model=schemas.ProductOut, status_code=201)
-def create_product(data: schemas.ProductCreate, db: Session = Depends(get_db)):
+def create_product(
+    data: schemas.ProductCreate,
+    db: Session = Depends(get_db),
+    admin: models.User = Depends(get_current_admin),   # NEW
+):
     product = models.Product(**data.model_dump())
-    db.add(product)       # put the card in the drawer
-    db.commit()           # save it for real
-    db.refresh(product)   # re-read it so we get the new id
+    db.add(product)
+    db.commit()
+    db.refresh(product)
     return product
 
 
-# R = Read: list and search toys
+# 🔓 R = Read: open to everyone
 @router.get("", response_model=list[schemas.ProductOut])
 def list_products(
     search: str | None = None,
@@ -45,7 +50,7 @@ def list_products(
     return db.scalars(query).all()
 
 
-# R = Read: one toy
+# 🔓 R = Read one toy: open to everyone
 @router.get("/{product_id}", response_model=schemas.ProductOut)
 def get_product(product_id: int, db: Session = Depends(get_db)):
     product = db.get(models.Product, product_id)
@@ -54,24 +59,33 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
     return product
 
 
-# U = Update: change a toy
+# 🔒 U = Update: admin only
 @router.patch("/{product_id}", response_model=schemas.ProductOut)
-def update_product(product_id: int, data: schemas.ProductUpdate, db: Session = Depends(get_db)):
+def update_product(
+    product_id: int,
+    data: schemas.ProductUpdate,
+    db: Session = Depends(get_db),
+    admin: models.User = Depends(get_current_admin),   # NEW
+):
     product = db.get(models.Product, product_id)
     if product is None:
         raise HTTPException(status_code=404, detail="Toy not found")
 
     for field, value in data.model_dump(exclude_unset=True).items():
-        setattr(product, field, value)    # only change what was sent
+        setattr(product, field, value)
 
     db.commit()
     db.refresh(product)
     return product
 
 
-# D = Delete: remove a toy
+# 🔒 D = Delete: admin only
 @router.delete("/{product_id}", status_code=204)
-def delete_product(product_id: int, db: Session = Depends(get_db)):
+def delete_product(
+    product_id: int,
+    db: Session = Depends(get_db),
+    admin: models.User = Depends(get_current_admin),   # NEW
+):
     product = db.get(models.Product, product_id)
     if product is None:
         raise HTTPException(status_code=404, detail="Toy not found")

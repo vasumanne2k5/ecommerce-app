@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
 class ProductCreate(BaseModel):
@@ -29,3 +29,25 @@ class ProductOut(BaseModel):
     price: float
     stock: int
     image_url: str | None
+
+class UserCreate(BaseModel):
+    """What a new customer sends to sign up."""
+    name: str = Field(min_length=1, max_length=100)
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=72)
+
+
+class UserOut(BaseModel):
+    """What we show about a user. Never the password!"""
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    email: EmailStr
+    is_admin: bool
+
+
+class Token(BaseModel):
+    """The wristband we hand out."""
+    access_token: str
+    token_type: str = "bearer"
