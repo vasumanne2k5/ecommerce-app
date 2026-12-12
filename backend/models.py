@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy import String, Text, Numeric, Integer, Boolean, DateTime, ForeignKey, func
+from sqlalchemy import String, Text, Numeric, Integer, Boolean, DateTime, ForeignKey, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import Base
 
@@ -53,4 +53,16 @@ class OrderItem(Base):
     price_at_purchase: Mapped[float] = mapped_column(Numeric(10, 2))  # price may change later
 
     order: Mapped["Order"] = relationship(back_populates="items")
+    product: Mapped["Product"] = relationship()
+
+class CartItem(Base):
+    __tablename__ = "cart_items"
+    # One toy can appear only once per customer's basket (we change the quantity instead)
+    __table_args__ = (UniqueConstraint("user_id", "product_id", name="uq_cart_user_product"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    product_id: Mapped[int] = mapped_column(ForeignKey("products.id"))
+    quantity: Mapped[int] = mapped_column(Integer, default=1)
+
     product: Mapped["Product"] = relationship()

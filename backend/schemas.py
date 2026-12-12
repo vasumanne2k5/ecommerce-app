@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
-
+from datetime import datetime
 
 class ProductCreate(BaseModel):
     """What the admin must send to add a toy."""
@@ -51,3 +51,46 @@ class Token(BaseModel):
     """The wristband we hand out."""
     access_token: str
     token_type: str = "bearer"
+
+# ---------- Cart ----------
+class CartItemAdd(BaseModel):
+    product_id: int
+    quantity: int = Field(default=1, ge=1, le=100)
+
+
+class CartItemUpdate(BaseModel):
+    quantity: int = Field(ge=1, le=100)
+
+
+class CartItemOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    quantity: int
+    product: ProductOut
+
+
+class CartOut(BaseModel):
+    items: list[CartItemOut]
+    total: float
+
+
+# ---------- Orders ----------
+class OrderItemOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    product_id: int
+    quantity: int
+    price_at_purchase: float
+    product: ProductOut
+
+
+class OrderOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    total: float
+    status: str
+    created_at: datetime
+    items: list[OrderItemOut]
