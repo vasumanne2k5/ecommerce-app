@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Toy Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🧸 My Toy Shop</h1>
+  </header>
+
+  <main>
+    <form id="filter-form" class="filters">
+      <input id="search" type="search" placeholder="Search toys...">
+      <input id="max-price" type="number" min="0" placeholder="Max price (₹)">
+      <button type="submit">Search</button>
+    </form>
+
+    <p id="status"></p>
+    <section id="product-grid" class="grid"></section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
