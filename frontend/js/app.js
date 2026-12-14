@@ -61,4 +61,10 @@ async function loadProducts() {
   }
 }
 
+// When the form is submitted (button click OR pressing Enter), search!
+document.getElementById("filter-form").addEventListener("submit", (event) => {
+  event.preventDefault();   // stop the browser from reloading the page
+  loadProducts();
+});
+
 loadProducts();   // run once when the page opens
