@@ -1,24 +1,7 @@
-const API_URL = "";   // same server as the page; change this if the API moves
-
 const grid = document.getElementById("product-grid");
 const statusText = document.getElementById("status");
 const searchInput = document.getElementById("search");
 const maxPriceInput = document.getElementById("max-price");
-
-// 1299 -> ₹1,299
-function formatPrice(amount) {
-  return "₹" + Number(amount).toLocaleString("en-IN");
-}
-
-// Make text safe to put on the page (blocks sneaky <script> tricks)
-function escapeHtml(text) {
-  return String(text ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 // Turn one toy into one card
 function productCard(product) {
@@ -47,10 +30,7 @@ async function loadProducts() {
 
   statusText.textContent = "Loading toys...";
   try {
-    const response = await fetch(`${API_URL}/products?${params}`);
-    if (!response.ok) throw new Error("Server said " + response.status);
-    const products = await response.json();
-
+    const products = await apiFetch(`/products?${params}`);
     grid.innerHTML = products.map(productCard).join("");
     statusText.textContent = products.length
       ? `${products.length} toys found`
@@ -61,10 +41,9 @@ async function loadProducts() {
   }
 }
 
-// When the form is submitted (button click OR pressing Enter), search!
+loadProducts();
+
 document.getElementById("filter-form").addEventListener("submit", (event) => {
-  event.preventDefault();   // stop the browser from reloading the page
+  event.preventDefault();
   loadProducts();
 });
-
-loadProducts();   // run once when the page opens
