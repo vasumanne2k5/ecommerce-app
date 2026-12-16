@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in - My Toy Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🧸 My Toy Shop</h1>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="narrow">
+    <h2>Welcome back!</h2>
+    <form id="login-form" class="auth-form">
+      <label>Email
+        <input id="email" type="email" required>
+      </label>
+      <label>Password
+        <input id="password" type="password" required>
+      </label>
+      <button type="submit">Log in</button>
+      <p id="message" class="message"></p>
+    </form>
+    <p>New here? <a href="signup.html">Create an account</a></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
