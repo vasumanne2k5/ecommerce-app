@@ -97,3 +97,8 @@ main.narrow { max-width: 420px; }
 .message { min-height: 1.2em; margin: 0; }
 .message.error { color: #c62828; }
 .message.success { color: #2e7d32; }
+
+/* ===== Day 7, part 3: add to cart button ===== */
+.add-btn { margin-top: 0.8rem; padding: 0.6rem; border: none; border-radius: 8px; background: #ff7043; color: white; font-size: 0.95rem; cursor: pointer; }
+.add-btn:hover { background: #e64a19; }
+.add-btn:disabled { background: #bbb; cursor: not-allowed; }

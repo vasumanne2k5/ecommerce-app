@@ -17,6 +17,7 @@ function productCard(product) {
       <p class="description">${escapeHtml(product.description)}</p>
       <p class="price">${formatPrice(product.price)}</p>
       <p class="stock ${inStock ? "" : "out"}">${inStock ? product.stock + " in stock" : "Out of stock"}</p>
+      <button class="add-btn" data-id="${product.id}" ${inStock ? "" : "disabled"}>Add to cart</button>
     </article>`;
 }
 
@@ -41,9 +42,39 @@ async function loadProducts() {
   }
 }
 
-loadProducts();
+
 
 document.getElementById("filter-form").addEventListener("submit", (event) => {
   event.preventDefault();
   loadProducts();
 });
+
+// One listener on the whole shelf catches clicks on any "Add to cart" button
+grid.addEventListener("click", async (event) => {
+  const button = event.target.closest(".add-btn");
+  if (!button) return;
+
+  if (!isLoggedIn()) {                      // no wristband? go and log in
+    window.location.href = "login.html";
+    return;
+  }
+
+  button.disabled = true;
+  try {
+    await apiFetch("/cart/items", {
+      method: "POST",
+      json: { product_id: Number(button.dataset.id), quantity: 1 },
+    });
+    showToast("Added to cart! 🛒");
+  } catch (error) {
+    if (error.status === 401) {
+      window.location.href = "login.html";
+      return;
+    }
+    showToast(error.message, true);          // e.g. "Only 3 in stock"
+  } finally {
+    button.disabled = false;
+  }
+});
+
+loadProducts();
