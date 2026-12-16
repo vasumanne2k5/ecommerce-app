@@ -102,3 +102,17 @@ main.narrow { max-width: 420px; }
 .add-btn { margin-top: 0.8rem; padding: 0.6rem; border: none; border-radius: 8px; background: #ff7043; color: white; font-size: 0.95rem; cursor: pointer; }
 .add-btn:hover { background: #e64a19; }
 .add-btn:disabled { background: #bbb; cursor: not-allowed; }
+
+/* ===== Day 7, part 4: cart page ===== */
+.cart-table { width: 100%; border-collapse: collapse; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+.cart-table th, .cart-table td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid #eee; }
+.cart-table th { background: #ffe0b2; }
+.cart-table tfoot td { font-size: 1.1rem; border-bottom: none; }
+.qty { display: inline-block; min-width: 2rem; text-align: center; }
+.qty-btn, .remove-btn { border: 1px solid #ccc; background: white; border-radius: 6px; width: 2rem; height: 2rem; cursor: pointer; font-size: 1rem; }
+.qty-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.remove-btn { color: #c62828; }
+.primary-btn { margin-top: 1rem; padding: 0.8rem 1.6rem; border: none; border-radius: 8px; background: #2e7d32; color: white; font-size: 1.1rem; cursor: pointer; }
+.primary-btn:hover { background: #1b5e20; }
+.primary-btn:disabled { background: #bbb; }
+.success-box { background: white; padding: 1.5rem; border-radius: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
