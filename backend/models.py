@@ -26,6 +26,8 @@ class Product(Base):
     price: Mapped[float] = mapped_column(Numeric(10, 2))
     stock: Mapped[int] = mapped_column(Integer, default=0)
     image_url: Mapped[str | None] = mapped_column(String(500))
+    category: Mapped[str] = mapped_column(String(100), default="General", index=True)
+    brand: Mapped[str | None] = mapped_column(String(100))
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
 

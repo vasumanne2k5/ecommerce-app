@@ -2,12 +2,14 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from datetime import datetime
 
 class ProductCreate(BaseModel):
-    """What the admin must send to add a toy."""
+    """What the admin must send to add a product."""
     name: str = Field(min_length=1, max_length=200)
     description: str | None = None
-    price: float = Field(gt=0)            # must be more than 0
-    stock: int = Field(default=0, ge=0)   # can't be negative
+    price: float = Field(gt=0)
+    stock: int = Field(default=0, ge=0)
     image_url: str | None = None
+    category: str = Field(default="General", min_length=1, max_length=100)
+    brand: str | None = Field(default=None, max_length=100)
 
 
 class ProductUpdate(BaseModel):
@@ -17,11 +19,13 @@ class ProductUpdate(BaseModel):
     price: float | None = Field(default=None, gt=0)
     stock: int | None = Field(default=None, ge=0)
     image_url: str | None = None
+    category: str | None = Field(default=None, min_length=1, max_length=100)
+    brand: str | None = Field(default=None, max_length=100)
 
 
 class ProductOut(BaseModel):
     """What the shop shows to customers."""
-    model_config = ConfigDict(from_attributes=True)  # lets it read database rows
+    model_config = ConfigDict(from_attributes=True)
 
     id: int
     name: str
@@ -29,7 +33,16 @@ class ProductOut(BaseModel):
     price: float
     stock: int
     image_url: str | None
+    category: str
+    brand: str | None
 
+
+class CategoryOut(BaseModel):
+    """One aisle and how many products are in it."""
+    name: str
+    count: int
+
+    
 class UserCreate(BaseModel):
     """What a new customer sends to sign up."""
     name: str = Field(min_length=1, max_length=100)
