@@ -95,3 +95,14 @@ main.narrow { max-width: 420px; }
 .qty-picker { display: flex; align-items: center; gap: 0.8rem; margin: 1rem 0; }
 .qty-picker input { width: 80px; padding: 0.5rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
 @media (max-width: 700px) { .detail { grid-template-columns: 1fr; } }
+
+
+/* ===== Day 8: product page ===== */
+.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; background: white; padding: 1.5rem; border-radius: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+.detail-image img, .no-image.big { width: 100%; height: 360px; object-fit: cover; border-radius: 12px; }
+.no-image.big { font-size: 7rem; }
+.detail-info h2 { margin: 0.3rem 0; font-size: 1.8rem; }
+.big-price { font-size: 2rem; }
+.qty-picker { display: flex; align-items: center; gap: 0.8rem; margin: 1rem 0; }
+.qty-picker input { width: 80px; padding: 0.5rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+@media (max-width: 700px) { .detail { grid-template-columns: 1fr; } }
