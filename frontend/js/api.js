@@ -1,5 +1,42 @@
 const API_URL = "";   // same server as the page
 
+// ===== Store settings: change these to rename your shop! =====
+const SHOP_NAME = "UrbanCart";
+const SHOP_ICON = "🛒";
+
+// A little picture for each aisle (used when a product has no photo)
+const CATEGORY_ICONS = {
+  "Electronics": "🎧",
+  "Fashion": "👕",
+  "Home & Kitchen": "🏠",
+  "Books": "📚",
+  "Beauty & Personal Care": "💄",
+  "Sports & Fitness": "🏋️",
+  "Toys & Games": "🧸",
+};
+function categoryIcon(category) {
+  return CATEGORY_ICONS[category] || "🛍️";
+}
+
+// A photo if we have one, otherwise a big icon tile
+function productImage(product, big = false) {
+  if (product.image_url) {
+    return `<img src="${escapeHtml(product.image_url)}" alt="${escapeHtml(product.name)}">`;
+  }
+  return `<div class="no-image ${big ? "big" : ""}">${categoryIcon(product.category)}</div>`;
+}
+
+function stockLabel(stock) {
+  if (stock <= 0) return "Out of stock";
+  if (stock <= 5) return `Only ${stock} left!`;
+  return "In stock";
+}
+function stockClass(stock) {
+  if (stock <= 0) return "out";
+  if (stock <= 5) return "low";
+  return "";
+}
+
 // ---------- The wristband pocket ----------
 function getToken() { return localStorage.getItem("token"); }
 function saveToken(token) { localStorage.setItem("token", token); }
@@ -79,4 +116,12 @@ function renderNav() {
   }
 }
 
+// ---------- Put the shop's name in the header and the browser tab ----------
+function applyBranding() {
+  const brand = document.getElementById("brand");
+  if (brand) brand.textContent = `${SHOP_ICON} ${SHOP_NAME}`;
+  document.title = document.title.replace("My Toy Shop", SHOP_NAME);
+}
+
 renderNav();
+applyBranding();

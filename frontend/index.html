@@ -8,19 +8,35 @@
 </head>
 <body>
   <header class="site-header">
-    <h1>🧸 My Toy Shop</h1>
+    <h1><a href="index.html" id="brand"></a></h1>
     <nav id="nav"></nav>
   </header>
 
+  <section class="hero">
+    <h2>Everything you need, in one place</h2>
+    <p>Electronics, fashion, home, books and more.</p>
+  </section>
+
   <main>
+    <div id="category-bar" class="category-bar"></div>
+
     <form id="filter-form" class="filters">
-      <input id="search" type="search" placeholder="Search toys...">
+      <input id="search" type="search" placeholder="Search products or brands...">
       <input id="max-price" type="number" min="0" placeholder="Max price (₹)">
+      <select id="sort">
+        <option value="newest">Newest first</option>
+        <option value="price_asc">Price: low to high</option>
+        <option value="price_desc">Price: high to low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
       <button type="submit">Search</button>
     </form>
 
     <p id="status"></p>
     <section id="product-grid" class="grid"></section>
+    <div class="center">
+      <button id="load-more" class="primary-btn" hidden>Load more</button>
+    </div>
   </main>
 
   <script src="js/api.js"></script>
